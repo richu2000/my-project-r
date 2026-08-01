@@ -31,10 +31,19 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-
+      
+      - name: Debug
+        run: |
+          pwd
+          ls -R
+          python --version
+          python -c "import os; print(os.getcwd())"
+          python -c "import sys; print(sys.path)"
+          python -c "from app.main import app; print('Import SUCCESS')"
+      
       - name: Run Tests
         run: |
-          pytest
+          PYTHONPATH=$GITHUB_WORKSPACE python -m pytest -v
 
       - name: Build Docker Image
         run: |
