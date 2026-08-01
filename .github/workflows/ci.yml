@@ -1,7 +1,3 @@
-permissions:
-  contents: read
-  packages: write
-  
 name: CI Pipeline
 
 on:
@@ -15,6 +11,10 @@ on:
       - main
       - tera
 
+permissions:
+  contents: read
+  packages: write
+  
 jobs:
 
   test-and-build:
